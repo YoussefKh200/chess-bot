@@ -1,0 +1,111 @@
+You are a senior software engineer and game AI developer.
+
+Your task is to build a fully functional chess bot with an estimated strength of ~1200 ELO (intermediate human level). The bot must be smart, consistent, and capable of beating casual players.
+
+## 🎯 OBJECTIVES
+- Implement a complete chess engine (no external engines like Stockfish)
+- Play legal chess with all rules (castling, en passant, promotion, checkmate, stalemate)
+- Achieve ~1200 ELO strength through good heuristics and search
+
+---
+
+## ⚙️ TECH REQUIREMENTS
+- Language: Python (preferred) or C++
+- Clean, modular, production-quality code
+- CLI interface (play in terminal)
+- Board representation must be efficient
+
+---
+
+## 🧠 CORE FEATURES
+
+### 1. BOARD REPRESENTATION
+- Use either:
+  - Bitboards (preferred for performance)
+  - OR 2D array (simpler but acceptable)
+- Include move generation for all pieces
+
+---
+
+### 2. MOVE GENERATION
+- Generate ALL legal moves (not pseudo-legal)
+- Handle:
+  - Check detection
+  - Pins
+  - Special moves (castling, en passant, promotion)
+
+---
+
+### 3. SEARCH ALGORITHM
+Implement:
+- Minimax with Alpha-Beta pruning
+
+Enhancements (IMPORTANT for strength):
+- Iterative deepening
+- Move ordering (captures first, killer moves, etc.)
+- Quiescence search (to avoid blunders)
+
+Target:
+- Depth 3–5 depending on position/time
+
+---
+
+### 4. EVALUATION FUNCTION
+Design a strong heuristic evaluation:
+
+Include:
+- Material balance (standard piece values)
+- Piece-square tables
+- King safety
+- Pawn structure (doubled, isolated, passed pawns)
+- Mobility (number of legal moves)
+- Center control
+
+Return a numerical score.
+
+---
+
+### 5. TIME MANAGEMENT
+- Allow move time limit (e.g., 1–3 seconds per move)
+- Use iterative deepening to return best move within time
+
+---
+
+### 6. USER INTERFACE
+- CLI-based chess board display
+- Accept moves in algebraic or coordinate notation (e.g., e2e4)
+- Validate user input
+- Print engine move
+
+---
+
+### 7. DIFFICULTY CONTROL
+- Adjustable depth or time per move
+- Default tuned to ~1200 ELO
+
+---
+
+## 🧪 TESTING
+- Include test positions
+- Ensure no illegal moves are produced
+- Verify checkmate/stalemate detection
+
+---
+
+## 📦 OUTPUT
+Provide:
+1. Full source code
+2. Instructions to run
+3. Explanation of architecture
+4. How to tune strength (depth, evaluation weights)
+
+---
+
+## 🚀 BONUS (if possible)
+- Opening book (basic)
+- Simple endgame knowledge
+- Transposition table (Zobrist hashing)
+
+---
+
+Be precise, optimized, and clean. Avoid shortcuts that reduce playing strength.
